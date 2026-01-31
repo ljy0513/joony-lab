@@ -1,0 +1,8 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/study?serverTimezone=Asia/Seoul
+    username: username
+    password: password
