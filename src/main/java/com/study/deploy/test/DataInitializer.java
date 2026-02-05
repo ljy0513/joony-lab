@@ -7,6 +7,7 @@ import com.study.deploy.member.repo.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Component;
 public class DataInitializer implements CommandLineRunner {
 
     private final MemberRepository memberRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public void run(String... args) {
@@ -21,11 +23,11 @@ public class DataInitializer implements CommandLineRunner {
         BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
         if (!memberRepository.existsByUsername("user")) {
-            memberRepository.save(Member.create("user", encoder.encode("1234"), Role.USER));
+            memberRepository.save(Member.create("user", passwordEncoder.encode("1234"), Role.USER));
         }
 
         if (!memberRepository.existsByUsername("admin")) {
-            memberRepository.save(Member.create("admin", encoder.encode("1234"), Role.ADMIN));
+            memberRepository.save(Member.create("admin", passwordEncoder.encode("1234"), Role.ADMIN));
         }
     }
 }
