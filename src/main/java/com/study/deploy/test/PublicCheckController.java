@@ -3,8 +3,10 @@ package com.study.deploy.test;
 
 import com.study.deploy.member.repo.MemberRepository;
 import com.study.deploy.member.service.AdminOnlyService;
+import com.study.deploy.security.CustomUserDetails;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -71,5 +73,10 @@ public class PublicCheckController {
     @GetMapping("/user/service-test")
     public String userServiceTest() {
         return adminOnlyService.adminLogic();
+    }
+
+    @GetMapping("/me")
+    public String me(@AuthenticationPrincipal CustomUserDetails me) {
+        return "id=" + me.getId() + ", username=" + me.getUsername() + ", role=" + me.getRole();
     }
 }

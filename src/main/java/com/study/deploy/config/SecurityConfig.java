@@ -19,6 +19,7 @@ public class SecurityConfig {
                         .requestMatchers("/public/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/user/**").authenticated()
+                        .requestMatchers("/api/**").authenticated()   // API
                         .anyRequest().authenticated())
                     .formLogin(Customizer.withDefaults())
                     .logout(Customizer.withDefaults())
